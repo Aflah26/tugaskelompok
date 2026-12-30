@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Space — 3D Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+<body>
+<div class="app">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">✿</div>
+            <div>
+                <div class="eyebrow">COMPUTER GRAPHICS PROJECT</div>
+                <h1>Dream <span>Space.</span></h1>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="live-status">
+                <span class="live-dot"></span> 3D SCENE ACTIVE
+            </div>
+            <button id="dayNightBtn" class="icon-button">☾ Night Mode</button>
+            <button id="resetBtn" class="reset-button">↺ Reset Scene</button>
+        </div>
+    </header>
+
+    <main class="main-layout">
+
+        <section class="scene-card">
+            <div class="scene-top">
+                <div>
+                    <div class="eyebrow">YOUR PERSONAL SPACE</div>
+                    <h2>Creative Workspace</h2>
+                    <p>Design your own little universe.</p>
+                </div>
+                <div class="scene-badge">✦ 3D INTERACTIVE</div>
+            </div>
+
+            <div id="viewport">
+                <div class="loading" id="loading">
+                    <div class="loader"></div>
+                    <p>Preparing your dream space...</p>
+                </div>
+            </div>
+
+            <div class="scene-bottom">
+                <span>🖱 Drag to rotate · Scroll to zoom · Click an object to select</span>
+                <div class="camera-buttons">
+                    <button id="frontBtn">Front</button>
+                    <button id="topBtn">Top</button>
+                    <button id="isoBtn" class="active">3D View</button>
+                </div>
+            </div>
+        </section>
+
+        <aside class="control-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <div class="eyebrow">CONTROL CENTER</div>
+                    <h2>Studio Settings</h2>
+                </div>
+                <span class="sparkle">✦</span>
+            </div>
+
+            <section class="control-section">
+                <div class="section-title">
+                    <span class="section-icon">◈</span>
+                    <h3>Object Transform</h3>
+                </div>
+
+                <label for="objectSelect">Select object</label>
+                <select id="objectSelect"></select>
+
+                <div class="slider-group">
+                    <div class="slider-label">
+                        <span>Position X</span><output id="posXOut">0.0</output>
+                    </div>
+                    <input id="posX" type="range" min="-7" max="7" step="0.1" value="0">
+
+                    <div class="slider-label">
+                        <span>Position Y</span><output id="posYOut">0.0</output>
+                    </div>
+                    <input id="posY" type="range" min="0" max="7" step="0.1" value="0">
+
+                    <div class="slider-label">
+                        <span>Position Z</span><output id="posZOut">0.0</output>
+                    </div>
+                    <input id="posZ" type="range" min="-7" max="7" step="0.1" value="0">
+
+                    <div class="slider-label">
+                        <span>Rotation Y</span><output id="rotYOut">0°</output>
+                    </div>
+                    <input id="rotY" type="range" min="0" max="360" step="1" value="0">
+
+                    <div class="slider-label">
+                        <span>Object Scale</span><output id="scaleOut">1.0×</output>
+                    </div>
+                    <input id="scale" type="range" min="0.4" max="2" step="0.05" value="1">
+                </div>
+
+                <button id="resetObjectBtn" class="soft-button full-width">↺ Reset Selected Object</button>
+            </section>
+
+            <section class="control-section">
+                <div class="section-title">
+                    <span class="section-icon">☼</span>
+                    <h3>Lighting Studio</h3>
+                </div>
+
+                <div class="slider-label">
+                    <span>Light Intensity</span><output id="lightOut">2.0</output>
+                </div>
+                <input id="lightIntensity" type="range" min="0.2" max="4" step="0.1" value="2">
+
+                <label for="lightColor">Ambient Light Color</label>
+                <div class="color-row">
+                    <input type="color" id="lightColor" value="#ffe3f2">
+                    <span>Choose your atmosphere</span>
+                </div>
+            </section>
+
+            <section class="control-section">
+                <div class="section-title">
+                    <span class="section-icon">▧</span>
+                    <h3>Personal Photo</h3>
+                </div>
+                <p class="description">Add your own picture to the photo frame inside the room.</p>
+                <label for="photoUpload" class="upload-button">＋ Upload Your Photo</label>
+                <input type="file" id="photoUpload" accept="image/*" hidden>
+                <p id="uploadStatus" class="upload-status">No photo uploaded yet.</p>
+            </section>
+
+            <div class="panel-footer">
+                <span>MADE WITH THREE.JS</span>
+                <span>♡ DREAM SPACE</span>
+            </div>
+        </aside>
+    </main>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
